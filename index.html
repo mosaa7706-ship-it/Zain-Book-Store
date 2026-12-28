@@ -1,23 +1,46 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zain Book Store</title>
-<style>*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#faf6ef;color:#2b160f;padding-bottom:75px}header{background:#5b1220;color:#fff;padding:14px;position:sticky;top:0;z-index:5}.top{display:flex;justify-content:space-between}.logo{font-size:24px;font-weight:900}.logo span{color:#f2c94c}.search{display:flex;gap:8px;margin-top:12px}.search input{flex:1;padding:12px;border:0;border-radius:12px}button{background:#f2c94c;border:0;padding:12px 16px;border-radius:12px;font-weight:800;cursor:pointer}#results{background:#fff;color:#222;border-radius:12px;margin-top:8px}#results div{padding:10px;border-bottom:1px solid #eee;cursor:pointer}.hero{margin:14px;background:linear-gradient(135deg,#5b1220,#a3162f);color:#fff;border-radius:20px;padding:28px;text-align:center}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px}.card{background:#fff;border-radius:16px;padding:16px;text-align:center}.notice{margin:14px;background:#fff3cd;padding:14px;border-radius:14px}h2{margin:22px 14px 10px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px}.book{background:#fff;border-radius:16px;overflow:hidden;cursor:pointer}.cover{height:180px;display:grid;place-items:center;font-size:58px;background:linear-gradient(160deg,#f2c94c,#a3162f)}.book div{padding:10px}.price{color:#a3162f;font-weight:900}.old{text-decoration:line-through;color:#888}.cats{display:flex;gap:8px;overflow:auto;padding:0 14px}.cats button{background:#fff;border:1px solid #5b1220;border-radius:20px;white-space:nowrap}nav{position:fixed;bottom:0;right:0;left:0;background:#5b1220;color:#fff;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:12px}.modal{display:none;position:fixed;inset:0;background:#0008;z-index:9;place-items:center}.box{background:#fff;width:92%;max-width:430px;border-radius:20px;padding:18px}</style></head><body>
-<header><div class="top"><div class="logo">📚 Zain <span>Book Store</span></div><div>♡ ☰</div></div><div class="search"><input id="q" placeholder="ابحث عن كتاب أو مؤلف..." oninput="search()"><button>تصنيفات</button></div><div id="results"></div></header>
-<section class="hero"><h1>اختار كتابك، وسيب الباقي علينا ✨</h1><p>روايات وسلاسل كاملة توصلك لحد البيت</p></section>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<style>*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#faf6ef;padding-bottom:75px}header{background:#5b1220;color:#fff;padding:14px;position:sticky;top:0;z-index:5}.logo{font-size:24px;font-weight:900}.logo span{color:#f2c94c}.search{display:flex;gap:8px;margin-top:12px}.search input{flex:1;padding:12px;border:0;border-radius:12px}button{background:#f2c94c;border:0;padding:12px 16px;border-radius:12px;font-weight:800;cursor:pointer}#results{background:#fff;color:#222;border-radius:12px;margin-top:8px}#results div{padding:10px;border-bottom:1px solid #eee;cursor:pointer}.hero{margin:14px;background:linear-gradient(135deg,#5b1220,#a3162f);color:#fff;border-radius:20px;padding:28px;text-align:center}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px}.card{background:#fff;border-radius:16px;padding:16px;text-align:center}.notice{margin:14px;background:#fff3cd;padding:14px;border-radius:14px}h2{margin:22px 14px 10px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px}@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}.book{background:#fff;border-radius:16px;overflow:hidden;cursor:pointer}.book img{width:100%;height:210px;object-fit:cover;background:#eee}.book div{padding:10px}.price{color:#a3162f;font-weight:900}.cats{display:flex;gap:8px;overflow:auto;padding:0 14px}.cats button{background:#fff;border:1px solid #5b1220;border-radius:20px;white-space:nowrap}nav{position:fixed;bottom:0;right:0;left:0;background:#5b1220;color:#fff;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:12px}.modal{display:none;position:fixed;inset:0;background:#0008;z-index:9;place-items:center}.box{background:#fff;width:92%;max-width:430px;border-radius:20px;padding:18px;max-height:90vh;overflow:auto}.box img{width:100%;max-height:320px;object-fit:contain}</style></head><body>
+<header><div class="logo">📚 Zain <span>Book Store</span></div><div class="search"><input id="q" placeholder="ابحث عن كتاب..." oninput="search()"><button>تصنيفات</button></div><div id="results"></div></header>
+<section class="hero"><h1>اختار كتابك، وسيب الباقي علينا ✨</h1><p id="total">بنحمل الكتب...</p></section>
 <div class="cards"><div class="card">🚚<br><b>شحن سريع</b><br>لجميع المحافظات</div><div class="card">💵<br><b>الدفع عند الاستلام</b></div></div>
-<div class="notice">⚠️ للطلب والاستفسار واتساب <b>01062354909</b></div>
-<h2>الأقسام</h2><div class="cats" id="cats"></div><h2>وصل حديثًا 🔥</h2><div class="grid" id="grid"></div>
-<h2>آراء عملائنا ⭐</h2><div class="card" style="margin:14px">الكتب وصلت بسرعة والتغليف تحفة ⭐⭐⭐⭐⭐</div>
+<div class="notice">⚠️ للطلب واتساب <b>01062354909</b></div>
+<h2>الأقسام</h2><div class="cats" id="cats"></div><h2>الكتب 🔥</h2><div class="grid" id="grid"></div>
+<div style="text-align:center"><button onclick="limit+=40;render()">عرض المزيد</button></div>
 <nav><div onclick="scrollTo(0,0)">🏠<br>الرئيسية</div><div>▦<br>الأقسام</div><div>⭐<br>الآراء</div><div onclick="openCart()">🛒<br>السلة (<span id="count">0</span>)</div></nav>
 <div class="modal" id="modal"><div class="box" id="box"></div></div>
 <script>
 const WA="201062354909";
-const books=[["أرض زيكولا","عمرو عبد الحميد","روايات",90,130],["قواعد جارتين","عمرو عبد الحميد","روايات",95,140],["مملكة البلاغة","حنان لاشين","سلاسل",110,160],["سلسلة نوح الألفي","ميرنا المهدي","سلاسل",180,250],["فاتتني صلاة","إسلام جمال","ديني",70,100],["رسائل من القرآن","أدهم شرقاوي","ديني",75,110],["العادات الذرية","جيمس كلير","تطوير ذات",120,170],["فن اللامبالاة","مارك مانسون","تطوير ذات",100,150],["الخيميائي","باولو كويلو","روايات",85,120],["يوتوبيا","أحمد خالد توفيق","روايات",65,95],["بساتين عربستان","أسامة المسلم","سلاسل",220,300],["أنتخريستوس","أحمد خالد مصطفى","رعب وإثارة",90,130]].map((b,i)=>({id:i,t:b[0],a:b[1],c:b[2],p:b[3],o:b[4]}));
-let cart=[],cur=null,qty=1,cat="الكل";
-cats.innerHTML=["الكل",...new Set(books.map(b=>b.c))].map(c=>`<button onclick="cat='${c}';render()">${c}</button>`).join("");
-function render(){grid.innerHTML=books.filter(b=>cat=="الكل"||b.c==cat).map(b=>`<div class="book" onclick="openBook(${b.id})"><div class="cover">📖</div><div><b>${b.t}</b><br>${b.a}<br><span class="price">${b.p} ج</span> <span class="old">${b.o} ج</span></div></div>`).join("")}
-function search(){let v=q.value.trim();results.innerHTML=v?books.filter(b=>(b.t+b.a).includes(v)).map(b=>`<div onclick="openBook(${b.id})">📖 ${b.t} (${b.c})</div>`).join(""):""}
-function openBook(id){cur=books[id];qty=1;modal.style.display="grid";box.innerHTML=`<button onclick="modal.style.display='none'">✕</button><div class="cover">📖</div><h2>${cur.t}</h2><p>${cur.a}</p><p class="price">${cur.p} ج <span class="old">${cur.o} ج</span></p><p>✅ متوفر</p><button onclick="qty=Math.max(1,qty-1);n.textContent=qty">-</button> <b id="n">1</b> <button onclick="qty++;n.textContent=qty">+</button><br><br><button style="width:100%" onclick="add()">أضف لقائمتك 🛒</button>`}
+const FILES=["bookcorner_sllr_1 (3).xlsx","bookcorner_sllr_2 (3).xlsx","bookcorner_sllr_3 (3).xlsx","bookcorner_sllr_4 (3).xlsx"];
+let books=[],cart=[],cur=null,qty=1,cat="الكل",limit=40;
+function pick(r,keys,fallback){for(let k of Object.keys(r)){if(keys.some(x=>k.toLowerCase().includes(x)))return r[k]}return fallback}
+async function load(){
+for(let f of FILES){try{
+let d=await(await fetch(encodeURI(f))).arrayBuffer();
+let wb=XLSX.read(d);
+for(let s of wb.SheetNames){
+let rows=XLSX.utils.sheet_to_json(wb.Sheets[s],{defval:""});
+rows.forEach(r=>{
+let vals=Object.values(r);
+let t=pick(r,["name","title","اسم","عنوان","كتاب"],vals[1]);
+if(!t||String(t).length<2)return;
+books.push({t:String(t),desc:String(pick(r,["desc","وصف"],vals[3]||"")),
+c:String(pick(r,["categor","تصنيف","قسم"],vals[5]||"كتب")),
+p:parseFloat(pick(r,["price","سعر"],vals[6]))||0,
+img:String(pick(r,["image","img","photo","صورة"],vals.find(v=>String(v).startsWith("http"))||""))});
+});}
+total.textContent="اتحمل "+books.length+" كتاب لحد دلوقتي...";
+}catch(e){}}
+let seen=new Set();books=books.filter(b=>!seen.has(b.t)&&seen.add(b.t));
+books.forEach((b,i)=>b.id=i);
+total.textContent=books.length+" كتاب متاح دلوقتي";
+cats.innerHTML=["الكل",...new Set(books.map(b=>b.c))].slice(0,30).map(c=>`<button onclick="cat=this.textContent;limit=40;render()">${c}</button>`).join("");
+render();}
+function render(){grid.innerHTML=books.filter(b=>cat=="الكل"||b.c==cat).slice(0,limit).map(b=>`<div class="book" onclick="openBook(${b.id})"><img loading="lazy" src="${b.img}" onerror="this.src='https://placehold.co/300x400?text=Zain'"><div><b>${b.t}</b><br><small>${b.c}</small><br><span class="price">${b.p} ج</span></div></div>`).join("")}
+function search(){let v=q.value.trim();results.innerHTML=v?books.filter(b=>b.t.includes(v)).slice(0,10).map(b=>`<div onclick="openBook(${b.id})">📖 ${b.t} <small>(${b.c})</small></div>`).join(""):""}
+function openBook(id){cur=books[id];qty=1;modal.style.display="grid";box.innerHTML=`<button onclick="modal.style.display='none'">✕</button><img src="${cur.img}"><h2>${cur.t}</h2><p>${cur.c}</p><p class="price">${cur.p} ج</p><p>✅ متوفر</p><p>${cur.desc.slice(0,300)}</p><button onclick="qty=Math.max(1,qty-1);n.textContent=qty">-</button> <b id="n">1</b> <button onclick="qty++;n.textContent=qty">+</button><br><br><button style="width:100%" onclick="add()">أضف لقائمتك 🛒</button>`}
 function add(){cart.push({...cur,qty});count.textContent=cart.reduce((s,b)=>s+b.qty,0);modal.style.display="none";alert("اتضاف للسلة ✅")}
-function openCart(){modal.style.display="grid";let total=cart.reduce((s,b)=>s+b.p*b.qty,0);box.innerHTML=`<button onclick="modal.style.display='none'">✕</button><h2>سلتك 🛒</h2>`+(cart.length?cart.map(b=>`<p>${b.t} × ${b.qty} = ${b.p*b.qty} ج</p>`).join("")+`<b>الإجمالي: ${total} ج</b><br><br><button style="width:100%" onclick="order()">اطلب واتساب</button>`:"السلة فاضية")}
+function openCart(){modal.style.display="grid";let t=cart.reduce((s,b)=>s+b.p*b.qty,0);box.innerHTML=`<button onclick="modal.style.display='none'">✕</button><h2>سلتك 🛒</h2>`+(cart.length?cart.map(b=>`<p>${b.t} × ${b.qty} = ${b.p*b.qty} ج</p>`).join("")+`<b>الإجمالي: ${t} ج</b><br><br><button style="width:100%" onclick="order()">اطلب واتساب</button>`:"السلة فاضية")}
 function order(){location.href="https://wa.me/"+WA+"?text="+encodeURIComponent("أهلًا Zain Book Store، عايز أطلب:\n"+cart.map(b=>"- "+b.t+" × "+b.qty).join("\n"))}
-render();
+load();
 </script></body></html>
