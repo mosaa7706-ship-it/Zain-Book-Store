@@ -90,6 +90,62 @@ window.open('https://wa.me/201069377655?text='+t)}
 document.getElementById('search').oninput=()=>{limit=50;render()};
 load();
 </script></body></html>
+<input class="search" id="search" placeholder="ابحث عن كتاب...">
+<button class="cart" onclick="checkout()">🛒 <span id="count">0</span></button></header>
+<nav id="nav"></nav>
+<div class="banner"><h2>خصومات وعروض على الكتب</h2><p>آلاف الكتب والروايات في مكان واحد</p></div>
+<div id="msg">جاري تحميل الكتب...</div>
+<section><h2 id="title">الأكثر مبيعاً</h2><div class="grid" id="grid"></div>
+<button class="more" onclick="limit+=50;render()">عرض المزيد</button></section>
+<section><h2>وصل حديثاً</h2><div class="grid" id="new"></div></section>
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<footer><b>ZAIN BOOK STORE</b><br>اطلب كتابك ويوصلك لحد باب البيت<br>الدفع: فودافون كاش / انستاباي 01069377655</footer>
+<script>
+let books=[],cart=[],limit=50,cat='الكل';
+let cats=['الكل','روايات','رعب','تطوير الذات','علم النفس','أطفال','تاريخ','فانتازيا'];
+cats.forEach(c=>{let b=document.createElement('button');b.textContent=c;if(c==cat)b.className='active';
+b.onclick=()=>{cat=c;limit=50;document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()};
+document.getElementById('nav').appendChild(b)});
+async function load(){
+for(let page=1;page<=20;page++){
+let r=await fetch('https://bookcorner-eg.myshopify.com/products.json?limit=250&page='+page);
+let j=await r.json();
+if(!j.products.length)break;
+j.products.forEach(p=>books.push({
+n:p.title,
+d:(p.body_html||'').replace(/<[^>]*>/g,''),
+p:+(p.variants[0]||{}).price||0,
+i:(p.images[0]||{}).src||'',
+t:(p.tags||[]).join(' ')+' '+p.product_type}));
+document.getElementById('msg').textContent='جاري التحميل... '+books.length+' كتاب';
+render();
+}
+document.getElementById('msg').textContent='عندنا '+books.length+' كتاب';
+document.getElementById('new').innerHTML=books.slice(0,10).map((b,i)=>card(b,i)).join('');
+}
+function card(b,i){return `<div class="card" onclick="openBook(${i})">
+<img loading="lazy" src="${b.i}" onerror="this.src='https://placehold.co/200x220/f7f1e3/ae3d27?text=ZAIN'">
+<h3>${b.n}</h3><p class="price">${b.p} جنيه</p>
+<button class="add" onclick="event.stopPropagation();add(${i})">أضف للسلة</button></div>`}
+function render(){let q=document.getElementById('search').value.trim();
+document.getElementById('title').textContent=q?'نتائج البحث':cat=='الكل'?'الأكثر مبيعاً':cat;
+let list=books.map((b,i)=>({...b,i})).filter(b=>q?b.n.includes(q):cat=='الكل'||b.n.includes(cat)||b.t.includes(cat)||b.d.includes(cat)).slice(0,limit);
+document.getElementById('grid').innerHTML=list.length?list.map(b=>card(b,b.i)).join(''):'<p>لسه بنحمل أو مفيش كتب في القسم ده</p>'}
+function openBook(i){let b=books[i];
+document.getElementById('modal').innerHTML=`<button class="close" onclick="closeModal()">×</button>
+<img src="${b.i}"><h2>${b.n}</h2><p>${b.d}</p><p class="price">${b.p} جنيه</p>
+<button class="add" onclick="add(${i})">أضف للسلة</button>`;
+document.getElementById('overlay').style.display='block'}
+function closeModal(){document.getElementById('overlay').style.display='none'}
+document.getElementById('overlay').onclick=e=>{if(e.target.id=='overlay')closeModal()};
+function add(i){cart.push(books[i]);document.getElementById('count').textContent=cart.length;alert('اتضاف للسلة')}
+function checkout(){if(!cart.length)return alert('السلة فاضية');
+let total=cart.reduce((s,b)=>s+b.p,0);
+let t='طلب جديد من Zain Book Store%0A'+cart.map(b=>'- '+b.n+' : '+b.p+' جنيه').join('%0A')+'%0Aالإجمالي: '+total+' جنيه';
+window.open('https://wa.me/201069377655?text='+t)}
+document.getElementById('search').oninput=()=>{limit=50;render()};
+load();
+</script></body></html>
 footer{background:#222;color:#fff;text-align:center;padding:28px 14px;margin-top:30px;line-height:2}
 </style></head><body>
 <div class="top">🚚 توصيل لجميع محافظات مصر | الدفع فودافون كاش وانستاباي</div>
