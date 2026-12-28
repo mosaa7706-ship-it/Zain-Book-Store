@@ -6,11 +6,11 @@
 <button onclick="go()" style="background:#ae3d27;color:#fff;border:0;padding:16px 30px;border-radius:25px;font-size:18px">نزل الـ4 ملفات</button>
 <script>
 const head=['Name en','اسم المنتج بالعربي','Description','وصف المنتج بالعربي','ID',
-'Category Write the same category names as in the dashboard or add new custom category name.',
-'Price If you leave it empty, default value will be 0',
-'Original price Add it in case you want to show a bigger price that got reduced',
-'Quantity If you leave it empty, default value will be 1',
-'Active If you leave it empty, default value will be True',
+'Category\nWrite the same category names as in the dashboard or add new custom category name.',
+'Price\nIf you leave it empty, default value will be 0',
+'Original price\nAdd it in case you want to show a bigger price that got reduced',
+'Quantity\nIf you leave it empty, default value will be 1',
+'Active\nIf you leave it empty, default value will be True',
 'Option 1','Option 1 value','Option 2','Option 2 value','Option 3','Option 3 value','Image URL'];
 async function go(){
 let rows=[];
@@ -18,17 +18,18 @@ for(let page=1;page<=20;page++){
 let j=await(await fetch('https://bookcorner-eg.myshopify.com/products.json?limit=250&page='+page)).json();
 if(!j.products.length)break;
 j.products.forEach(p=>rows.push(['',p.title,'',
-(p.body_html||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim(),'',
-p.product_type||(p.tags||[]).join(', ')||'روايات وكتب',
-+(p.variants[0]||{}).price||0,(p.variants[0]||{}).compare_at_price||'',
+(p.body_html||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim(),
+rows.length+1,
+(p.product_type||'روايات وكتب').split(',')[0],
++(p.variants[0]||{}).price||0,
++(p.variants[0]||{}).compare_at_price||'',
 100,true,'','','','','','',(p.images[0]||{}).src||'']));
 document.getElementById('m').textContent='جهزنا '+rows.length+' منتج...';
 }
 for(let i=0;i<rows.length;i+=500){
-let part=[head,...rows.slice(i,i+500)];
-let ws=XLSX.utils.aoa_to_sheet(part);
+let ws=XLSX.utils.aoa_to_sheet([head,...rows.slice(i,i+500)]);
 let wb=XLSX.utils.book_new();
-XLSX.utils.book_append_sheet(wb,ws,'Products');
+XLSX.utils.book_append_sheet(wb,ws,'Sheet1');
 XLSX.writeFile(wb,'bookcorner_sllr_'+(i/500+1)+'.xlsx');
 await new Promise(r=>setTimeout(r,800));
 }
