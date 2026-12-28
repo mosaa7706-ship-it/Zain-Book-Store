@@ -14,9 +14,9 @@ header{display:flex;align-items:center;gap:10px;padding:14px;max-width:1150px;ma
 .cart{background:#ae3d27;color:#fff;border:0;padding:12px 16px;border-radius:25px;font-weight:bold;white-space:nowrap}
 nav{background:#222;display:flex;gap:4px;overflow:auto;padding:0 10px}
 nav button{background:none;border:0;color:#fff;padding:13px 14px;white-space:nowrap;font-size:15px}
-nav button:hover,nav button.active{background:#ae3d27}
+nav button.active{background:#ae3d27}
 .banner{background:linear-gradient(135deg,#ae3d27,#7d2817);color:#fff;text-align:center;padding:38px 16px}
-.banner h2{margin:0;font-size:32px}.banner p{font-size:18px}
+.banner h2{margin:0;font-size:32px}
 .prices{display:flex;gap:8px;overflow:auto;padding:16px;max-width:1150px;margin:auto}
 .prices button{border:2px solid #ae3d27;background:#fff;color:#ae3d27;padding:9px 16px;border-radius:25px;white-space:nowrap;font-weight:bold}
 .prices button.active{background:#ae3d27;color:#fff}
@@ -24,9 +24,8 @@ section{max-width:1150px;margin:auto;padding:6px 12px}
 section h2{border-right:5px solid #ae3d27;padding-right:10px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(5,1fr)}}
-.card{border:1px solid #eee;border-radius:12px;padding:10px;text-align:center;cursor:pointer;background:#fff}
-.card:hover{box-shadow:0 4px 16px #0002}
-.card img,.modal img{display:block;margin:0 auto;width:100%;max-width:200px;height:220px;object-fit:contain}
+.card{border:1px solid #eee;border-radius:12px;padding:10px;text-align:center;cursor:pointer}
+.card img,.modal img{display:block;margin:0 auto;width:100%;max-width:200px;height:220px;object-fit:contain;background:#f7f1e3}
 .card h3{font-size:15px;height:42px;overflow:hidden}
 .price{color:#ae3d27;font-weight:bold;font-size:18px}
 .add{background:#ae3d27;color:#fff;border:0;padding:10px;border-radius:8px;font-weight:bold;width:100%}
@@ -34,6 +33,33 @@ section h2{border-right:5px solid #ae3d27;padding-right:10px}
 .overlay{display:none;position:fixed;inset:0;background:#0009;z-index:20;padding:14px}
 .modal{background:#fff;width:95vw;max-width:480px;margin:3vh auto;border-radius:16px;padding:20px;text-align:center;max-height:94vh;overflow:auto;position:relative}
 .close{position:absolute;top:10px;left:12px;border:0;background:#eee;width:36px;height:36px;border-radius:50%;font-size:20px}
+#msg{text-align:center;padding:16px;color:#666}
+footer{background:#222;color:#fff;text-align:center;padding:28px 14px;margin-top:30px;line-height:2}
+</style></head><body>
+<div class="top">🚚 توصيل لجميع محافظات مصر | الدفع فودافون كاش وانستاباي</div>
+<header><div class="logo">🏠 ZAIN<span>BOOK STORE</span></div>
+<input class="search" id="search" placeholder="ابحث عن كتاب أو مؤلف...">
+<button class="cart" onclick="checkout()">🛒 <span id="count">0</span></button></header>
+<nav id="nav"></nav>
+<div class="banner"><h2>خصومات وعروض على الكتب</h2><p>آلاف الكتب والروايات في مكان واحد</p></div>
+<div class="prices" id="prices"></div>
+<div id="msg">جاري تحميل الكتب...</div>
+<section><h2 id="title">الأكثر مبيعاً</h2><div class="grid" id="grid"></div>
+<button class="more" onclick="limit+=50;render()">عرض المزيد</button></section>
+<section><h2>وصل حديثاً</h2><div class="grid" id="new"></div></section>
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<footer><b>ZAIN BOOK STORE</b><br>اطلب كتابك ويوصلك لحد باب البيت<br>الدفع: فودافون كاش / انستاباي 01069377655</footer>
+<script>
+let books=[],cart=[],limit=50,maxPrice=99999,cat='الكل';
+let cats=['الكل','روايات','تطوير الذات','علم النفس','دين إسلامي','أطفال','تاريخ','أدب عالمي','رعب'];
+cats.forEach(c=>{let b=document.createElement('button');b.textContent=c;if(c==cat)b.className='active';
+b.onclick=()=>{cat=c;limit=50;document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()};
+document.getElementById('nav').appendChild(b)});
+[[99999,'كل الأسعار'],[50,'أقل من 50'],[80,'أقل من 80'],[100,'أقل من 100'],[150,'أقل من 150'],[200,'أقل من 200']].forEach(([v,t])=>{
+let b=document.createElement('button');b.textContent=t;if(v==99999)b.className='active';
+b.onclick=()=>{maxPrice=v;limit=50;document.querySelectorAll('.prices button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()};
+document.getElementById('prices').appendChild(b)});
+function imgOf
 #msg{text-align:center;padding:16px;color:#666}
 footer{background:#222;color:#fff;text-align:center;padding:28px 14px;margin-top:30px;line-height:2}
 </style></head><body>
