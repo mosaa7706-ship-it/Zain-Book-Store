@@ -4,136 +4,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zain Book Store | زين بوك ستور</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#fff;margin:0;color:#222;padding-bottom:70px}
-.top{background:#c8102e;color:#fff;text-align:center;padding:8px;font-size:13px;font-weight:bold}
-header{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:9}
-.logo{color:#c8102e;font-size:24px;font-weight:bold;white-space:nowrap;line-height:1}.logo span{display:block;font-size:10px;letter-spacing:3px;color:#333}
-.search{flex:1;display:flex;border:2px solid #c8102e;border-radius:25px;overflow:hidden}
-.search input{flex:1;border:0;padding:11px 14px;font-size:15px;outline:0;min-width:0}
-.search button{background:#c8102e;color:#fff;border:0;padding:0 18px;font-size:18px}
-.icon{font-size:23px;position:relative;cursor:pointer}
-#count{position:absolute;top:-8px;left:-9px;background:#c8102e;color:#fff;font-size:11px;border-radius:50%;padding:2px 6px}
-.menu{display:flex;gap:18px;overflow-x:auto;padding:12px 16px;border-bottom:1px solid #eee;font-size:14px;white-space:nowrap;background:#fafafa}
-.menu b{color:#c8102e;cursor:pointer}.menu span{cursor:pointer}
-.banner{margin:14px;border-radius:14px;background:linear-gradient(135deg,#c8102e,#7f0a1e);color:#fff;text-align:center;padding:34px 18px}
-.banner h1{margin:0 0 8px;font-size:30px}.banner button{background:#fff;color:#c8102e;border:0;padding:12px 26px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer}
-section{padding:10px 14px 22px}
-.head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #eee;padding-bottom:8px;margin-bottom:14px}
-.head h2{margin:0;font-size:21px;border-bottom:3px solid #c8102e;padding-bottom:6px}
-.head span{color:#c8102e;font-size:13px;cursor:pointer}
-.row{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{border:1px solid #eee;border-radius:10px;padding:10px;text-align:center;position:relative;background:#fff;min-width:150px}
-.off{position:absolute;top:8px;right:8px;background:#c8102e;color:#fff;font-size:11px;padding:3px 8px;border-radius:12px;z-index:2}
-.heart{position:absolute;top:6px;left:9px;font-size:19px;z-index:2;cursor:pointer}
-.cover{height:190px;width:100%;object-fit:contain;background:#fafafa;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;color:#c8102e;padding:10px}
-.card h3{font-size:14px;margin:10px 0 4px;height:38px;overflow:hidden}
-.card p{margin:0;color:#888;font-size:12px}
-.stars{color:#f5a623;font-size:12px;margin:5px}
-.old{text-decoration:line-through;color:#aaa;font-size:13px}
-.price{color:#c8102e;font-weight:bold;font-size:17px}
-.stock{color:#16a34a;font-size:12px}
-.add{background:#c8102e;color:#fff;border:0;width:100%;padding:10px;border-radius:7px;margin-top:9px;font-size:14px;cursor:pointer}
-.add:disabled{background:#ccc}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.cat{border:1px solid #eee;border-radius:10px;padding:14px 3px;text-align:center;font-size:12px;cursor:pointer;background:#fafafa}
-.cat div{font-size:27px}.cat small{color:#999}
-.admin{border:2px dashed #c8102e;border-radius:14px;padding:18px;background:#fff7f8}
-.admin h2{text-align:center}
-.admin label{display:block;font-size:13px;font-weight:bold;margin:12px 4px 4px;color:#444}
-.admin input,.admin select,.admin textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;font-size:15px;background:#fff;font-family:Arial}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.check{display:flex;align-items:center;gap:8px;margin:14px 4px;font-weight:bold}.check input{width:20px;height:20px}
-.btn{background:#c8102e;color:#fff;border:0;padding:13px 24px;border-radius:9px;font-size:15px;margin:4px;cursor:pointer;font-weight:bold}
-.btn2{background:#fff;color:#c8102e;border:1px solid #c8102e;padding:12px 20px;border-radius:9px;font-size:15px;margin:4px;cursor:pointer}
-.big{width:100%;padding:15px;font-size:17px;margin-top:12px}
-#preview{width:130px;height:185px;object-fit:cover;display:none;margin:10px auto;border-radius:9px}
-.orderCard{border:1px solid #eee;border-radius:12px;padding:14px;margin-bottom:12px;background:#fff;box-shadow:0 2px 6px #0001}
-.orderTop{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:8px}
-.badge{padding:4px 12px;border-radius:15px;font-size:12px;font-weight:bold;color:#fff;background:#f59e0b}
-.badge.ship{background:#2563eb}.badge.done{background:#16a34a}.badge.cancel{background:#999}
-.orderCard p{margin:4px 0;font-size:14px;color:#444;line-height:1.7}
-.orderCard select{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin-top:8px;font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-bottom:14px}
-.stats div{background:#fff7f8;border:1px solid #f3c2cb;border-radius:12px;padding:14px 4px}
-.stats b{font-size:20px;color:#c8102e;display:block}
-.features{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;text-align:center;font-size:13px}
-.features div{background:#fafafa;border-radius:10px;padding:16px}.features span{font-size:27px}
-footer{background:#222;color:#ddd;text-align:center;padding:28px 16px;line-height:2}
-footer h3{color:#fff;margin:0}
-.bottom{position:fixed;bottom:0;right:0;left:0;background:#fff;display:flex;justify-content:space-around;padding:8px 0;box-shadow:0 -2px 10px #0002;font-size:11px;text-align:center;z-index:9}
-.bottom div{cursor:pointer}.bottom span{font-size:21px;display:block}
-.drawer{position:fixed;inset:0;background:#0008;display:none;z-index:20}
-.panel{position:absolute;bottom:0;right:0;left:0;background:#fff;border-radius:20px 20px 0 0;padding:20px;max-height:88%;overflow:auto}
-.panel input,.panel select,.panel textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:5px 0;font-size:15px;font-family:Arial}
-.item{display:flex;justify-content:space-between;align-items:center;background:#fafafa;padding:11px;border-radius:10px;margin:7px 0}
-.qty button{width:29px;height:29px;border-radius:50%;border:1px solid #c8102e;background:#fff;font-size:16px}
-.total{font-size:19px;font-weight:bold;text-align:center;margin:14px;line-height:1.8}
-.order{background:#22c55e;color:#fff;border:0;width:100%;padding:14px;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
-.close{background:#eee;border:0;width:100%;padding:11px;border-radius:10px;margin-top:7px;cursor:pointer}
-#toast{position:fixed;bottom:82px;right:50%;transform:translateX(50%);background:#222;color:#fff;padding:10px 20px;border-radius:25px;display:none;z-index:30}
-#status{font-weight:bold;color:#c8102e;text-align:center}
-.desc{color:#555;line-height:1.9}
-.info{background:#fafafa;border-radius:10px;padding:12px;line-height:2;font-size:14px}
-</style>
-</head>
-<body>
-<div class="top">🚚 شحن لجميع المحافظات | الدفع عند الاستلام</div>
-<header>
-<div class="logo">🏠 ZAIN<span>BOOK STORE</span></div>
-<div class="search"><input id="search" placeholder="ابحث عن كتاب أو مؤلف..."><button>🔍</button></div>
-<div class="icon" onclick="openCart()">🛒<span id="count">0</span></div>
-</header>
-<nav class="menu" id="menu"></nav>
-<div class="banner"><h1>أكبر مكتبة أونلاين في مصر 📚</h1><p>آلاف الكتب والروايات توصلك لحد باب البيت</p><button onclick="go('new')">تسوق الآن</button></div>
-
-<section><div class="head"><h2>الأقسام</h2></div><div class="cats" id="cats"></div></section>
-<section id="new"><div class="head"><h2>وصل حديثاً</h2><span onclick="showAll()">عرض الكل ←</span></div><div class="row" id="newRow"></div></section>
-<section><div class="head"><h2>الأكثر مبيعاً</h2><span onclick="showAll()">عرض الكل ←</span></div><div class="row" id="bestRow"></div></section>
-<section id="all"><div class="head"><h2 id="allTitle">كل الكتب</h2><span id="bookCount"></span></div><div class="grid" id="grid"></div>
-<button class="btn2" id="moreBtn" onclick="showMore()" style="display:none;margin:16px auto">عرض المزيد ↓</button></section>
-
-<section id="orders">
-<div class="head"><h2>🧾 الطلبات المطلوبة</h2><span onclick="clearOrders()">مسح الكل</span></div>
-<div class="stats">
-<div><b id="stOrders">0</b>طلب</div>
-<div><b id="stNew">0</b>جديد</div>
-<div><b id="stMoney">0</b>جنيه مبيعات</div>
-</div>
-<div id="ordersList"></div>
-</section>
-
-<section id="admin">
-<div class="admin">
-<h2>📊 استيراد ملف إكسل</h2>
-<label>ملف الإكسل</label>
-<input id="excelFile" type="file" accept=".xlsx,.xls,.csv">
-<p id="status"></p>
-<button class="btn" onclick="downloadJSON()">⬇️ تنزيل books.json للنشر</button>
-<button class="btn2" onclick="clearBooks()">🗑️ مسح الكتب</button>
-<hr style="margin:24px 0">
-<h2>➕ إضافة كتاب جديد</h2>
-<label>اسم المنتج بالعربي *</label><input id="title" placeholder="مثال: أرض زيكولا">
-<label>Name en</label><input id="titleEn" placeholder="Example: Ard Zikola">
-<div class="two">
-<div><label>المؤلف</label><input id="author"></div>
-<div><label>دار النشر</label><input id="publisher"></div>
-</div>
-<label>التصنيف Category</label><select id="cat"></select>
-<label>أو تصنيف جديد</label><input id="newCat">
-<div class="two">
-<div><label>السعر Price *</label><input id="price" type="number"></div>
-<div><label>السعر قبل الخصم</label><input id="old" type="number"></div>
-</div>
-<div class="two">
-<div><label>الكمية Quantity</label><input id="qty" type="number" value="1"></div>
-<div><label>كود المنتج ID</label><input id="code"></div>
-</div>
-<label>وصف المنتج بالعربي</label><textarea id="desc" rows="4"></textarea>
-<label>Description en</label><textarea id="descEn" rows="3"></textarea>
-<label>رابط صورة الغلاف Image URL</label><input id="imgUrl" placeholder="https://...jpg" oninput="previewUrl()">
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Cairo',Arial,sans-serif;background:#f6f3ec;margin:0;color:#33413a;padding-bottom:72px}
+.top{background:#33413a;color:#fff;text-align:center;padding:8px;font-size:12.5px}.top b{color:#d9c9a3}
+header{display:flex;align-items:center;gap:12px;padding:13px 16px;background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px #0001}
+.logo{color:#2f5d50;font-size:25px;font-weight:900;white-space:nowrap;line-height:1}
+.logo span{display:block;font-size:9.5px;letter-spacing:4px;color:#8a938c}
+.logo img{height:52px;display:block}
+.searchWrap{flex:1;position:relative;min-width:0}
+.search{display:flex;background:#f1efe8;border:2px solid transparent;border-radius:28px;overflow:hidden}
+.search:focus-within{border-color:#2f5d50;background:#fff}
+.search input{flex:1;border:0;padding:11px 16px;font-size:15px;outline:0;min-width:0;background:transparent;font-family:inherit}
+.search button{background:#2f5d50;color:#fff;border:0;padding:0 20px;font-size:17px;cursor:pointer}
+#suggest{position:absolute;top:calc(100% + 8px);right:0;left:0;background:#fff;border-radius:16px;box-shadow:0 16px 40px #0003;overflow:hidden;display:none;z-index:30;max-height:65vh;overflow-y:auto}
+.sug{display:flex;align-items:center;gap:11px;padding:10px 13px;cursor:pointer;border-bottom:1px solid #f1efe8}
+.sug:last-child{border-bottom:0}
+.sug:hover,.sug.on{background:#f1f5f0}
+.sug img{width:38px;height:52px;object-fit:cover;border-radius:7px;background:#f1efe8;flex-shrink:0}
+.sug .grow{flex:1;min-width:0}
+.sug b{font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sug b mark{background:#f3ead8;color:#2f5d50;border-radius:3px;padding:0 1px}
+.sug small{color:#8a938c}
+.sug .price{font-size:14px;white-space:nowrap}
+.sugAll{text-align:center;padding:12px;font-weight:800;color:#2f5d50;cursor:pointer;background:#f6f3ec;font-size:13.5px}
+.icon{font-size:23px;position:relative;cursor:pointer;background:#e8efe9;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+#count{position:absolute;top:-5px;left:-5px;background:#2f5d50;color:#fff;font-size:11px;border-radius:50%;padding:2px 7px;font-weight:700}
+.menu{display:flex;gap:8px;overflow-x:auto;padding:11px 14px;background:#fff;border-top:1px solid #f1efe8;font-size:13.5px;white-space:nowrap;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu span,.menu b{cursor:pointer;background:#f1efe8;padding:6px 15px;border-radius:20px;font-weight:600}
+.menu b{background:#2f5d50;color:#fff}
+.hero{margin:14px;border-radius:22px;color:#fff;text-align:center;padding:42px 20px;
+background:radial-gradient(circle at 88% 12%,#ffffff2e 0 55px,transparent 56px),linear-gradient(135deg,#3d7263,#24473c)}
+.hero small{background:#ffffff2b;padding:5px 16px;border-radius:20px;font-weight:700}
+.hero h1{margin:14px 0 6px;font-size:34px;font-weight:900;line-height:1.35}
+.hero p{margin:0 0 20px;opacity:.92}
+.hero button{background:#f3ead8;color:#2f5d50;border:0;padding:13px 32px;border-radius:28px;font-weight:900;font-sizeceholder="https://...jpg" oninput="previewUrl()">
 <label>أو ارفع صورة الغلاف</label><input id="img" type="file" accept="image/*">
 <img id="preview">
 <div class="check"><input id="active" type="checkbox" checked> المنتج ظاهر على الموقع Active</div>
