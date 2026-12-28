@@ -3,7 +3,7 @@
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script></head>
 <body style="font-family:Tahoma;text-align:center;padding:40px">
 <h2>ملفات سيلر - بوك كورنر</h2><p id="m">دوس الزرار واستنى</p>
-<button onclick="go()" style="background:#ae3d27;color:#fff;border:0;padding:16px 30px;border-radius:25px;font-size:18px">نزل الـ4 ملفات</button>
+<button onclick="go()" style="background:#ae3d27;color:#fff;border:0;padding:16px 30px;border-radius:25px;font-size:18px">نزل الملفات</button>
 <script>
 const head=['Name en','اسم المنتج بالعربي','Description','وصف المنتج بالعربي','ID',
 'Category\nWrite the same category names as in the dashboard or add new custom category name.',
@@ -13,26 +13,31 @@ const head=['Name en','اسم المنتج بالعربي','Description','وصف
 'Active\nIf you leave it empty, default value will be True',
 'Option 1','Option 1 value','Option 2','Option 2 value','Option 3','Option 3 value','Image URL'];
 async function go(){
-let rows=[];
+let rows=[],noImg=0;
 for(let page=1;page<=20;page++){
 let j=await(await fetch('https://bookcorner-eg.myshopify.com/products.json?limit=250&page='+page)).json();
 if(!j.products.length)break;
-j.products.forEach(p=>rows.push(['',p.title,'',
+j.products.forEach(p=>{
+let img=(p.images[0]||{}).src||'';
+if(img.startsWith('//'))img='https:'+img;
+if(!img)noImg++;
+rows.push(['',p.title,'',
 (p.body_html||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim(),
 rows.length+1,
 (p.product_type||'روايات وكتب').split(',')[0],
 +(p.variants[0]||{}).price||0,
 +(p.variants[0]||{}).compare_at_price||'',
-100,true,'','','','','','',(p.images[0]||{}).src||'']));
+100,true,'','','','','','',img])});
 document.getElementById('m').textContent='جهزنا '+rows.length+' منتج...';
 }
-for(let i=0;i<rows.length;i+=500){
-let ws=XLSX.utils.aoa_to_sheet([head,...rows.slice(i,i+500)]);
+let files=0;
+for(let i=0;i<rows.length;i+=450){
+let ws=XLSX.utils.aoa_to_sheet([head,...rows.slice(i,i+450)]);
 let wb=XLSX.utils.book_new();
 XLSX.utils.book_append_sheet(wb,ws,'Sheet1');
-XLSX.writeFile(wb,'bookcorner_sllr_'+(i/500+1)+'.xlsx');
+XLSX.writeFile(wb,'bookcorner_sllr_'+(++files)+'.xlsx');
 await new Promise(r=>setTimeout(r,800));
 }
-document.getElementById('m').textContent='خلصنا، نزل 4 ملفات من '+rows.length+' منتج';
+document.getElementById('m').textContent='خلصنا: '+files+' ملفات، كل ملف 450، من '+rows.length+' منتج، واللي من غير صورة '+noImg;
 }
 </script></body></html>
