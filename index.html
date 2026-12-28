@@ -1,39 +1,97 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ZAIN BOOK STORE</title>
+<title>ZAIN BOOK STORE | بيتك للكتب</title>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <style>
 *{box-sizing:border-box}html,body{overflow-x:hidden}
-body{margin:0;font-family:Tahoma,sans-serif;background:#f7f1e3;color:#123524}
-header{background:#0b3d2a;color:#fff;padding:18px;text-align:center;position:sticky;top:0;z-index:5}
-header h1{margin:0;color:#d4af37;letter-spacing:2px}
-.search{width:92%;max-width:520px;padding:13px;border:0;border-radius:30px;font-size:16px;margin-top:12px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:12px;max-width:1100px;margin:auto}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
-.card{background:#fff;border-radius:16px;padding:12px;text-align:center;box-shadow:0 2px 10px #0002;cursor:pointer}
-.card img,.modal img{display:block;margin:0 auto;width:100%;max-width:220px;height:240px;object-fit:contain}
-.price{color:#0b3d2a;font-weight:bold;font-size:19px}
-.add{background:#0b3d2a;color:#fff;border:0;padding:11px;border-radius:25px;font-weight:bold;width:100%}
+body{margin:0;font-family:Tahoma,sans-serif;background:#fff;color:#222}
+.top{background:#ae3d27;color:#fff;text-align:center;padding:8px;font-size:14px}
+header{display:flex;align-items:center;gap:10px;padding:14px;max-width:1150px;margin:auto}
+.logo{font-size:24px;font-weight:bold;color:#ae3d27;white-space:nowrap}
+.logo span{color:#222;font-size:14px;display:block}
+.search{flex:1;padding:13px;border:2px solid #ddd;border-radius:30px;font-size:16px;min-width:0}
+.cart{background:#ae3d27;color:#fff;border:0;padding:12px 16px;border-radius:25px;font-weight:bold;white-space:nowrap}
+nav{background:#222;display:flex;gap:4px;overflow:auto;padding:0 10px}
+nav button{background:none;border:0;color:#fff;padding:13px 14px;white-space:nowrap;font-size:15px}
+nav button:hover,nav button.active{background:#ae3d27}
+.banner{background:linear-gradient(135deg,#ae3d27,#7d2817);color:#fff;text-align:center;padding:38px 16px}
+.banner h2{margin:0;font-size:32px}.banner p{font-size:18px}
+.prices{display:flex;gap:8px;overflow:auto;padding:16px;max-width:1150px;margin:auto}
+.prices button{border:2px solid #ae3d27;background:#fff;color:#ae3d27;padding:9px 16px;border-radius:25px;white-space:nowrap;font-weight:bold}
+.prices button.active{background:#ae3d27;color:#fff}
+section{max-width:1150px;margin:auto;padding:6px 12px}
+section h2{border-right:5px solid #ae3d27;padding-right:10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(5,1fr)}}
+.card{border:1px solid #eee;border-radius:12px;padding:10px;text-align:center;cursor:pointer;background:#fff}
+.card:hover{box-shadow:0 4px 16px #0002}
+.card img,.modal img{display:block;margin:0 auto;width:100%;max-width:200px;height:220px;object-fit:contain}
+.card h3{font-size:15px;height:42px;overflow:hidden}
+.price{color:#ae3d27;font-weight:bold;font-size:18px}
+.add{background:#ae3d27;color:#fff;border:0;padding:10px;border-radius:8px;font-weight:bold;width:100%}
+.more{display:block;margin:20px auto;background:#222;color:#fff;border:0;padding:13px 30px;border-radius:25px;font-weight:bold}
 .overlay{display:none;position:fixed;inset:0;background:#0009;z-index:20;padding:14px}
-.modal{background:#fff;width:95vw;max-width:480px;margin:3vh auto;border-radius:20px;padding:20px;text-align:center;max-height:94vh;overflow:auto;position:relative}
+.modal{background:#fff;width:95vw;max-width:480px;margin:3vh auto;border-radius:16px;padding:20px;text-align:center;max-height:94vh;overflow:auto;position:relative}
 .close{position:absolute;top:10px;left:12px;border:0;background:#eee;width:36px;height:36px;border-radius:50%;font-size:20px}
-.cartBtn{position:fixed;bottom:18px;left:18px;z-index:10;background:#d4af37;border:0;padding:14px 20px;border-radius:30px;font-weight:bold}
-#msg{text-align:center;padding:20px;font-size:18px}
-footer{text-align:center;padding:25px}
+#msg{text-align:center;padding:16px;color:#666}
+footer{background:#222;color:#fff;text-align:center;padding:28px 14px;margin-top:30px;line-height:2}
 </style></head><body>
-<header><h1>ZAIN BOOK STORE</h1><p>مكتبتك العربية أونلاين</p>
-<input class="search" id="search" placeholder="ابحث عن كتاب..."></header>
+<div class="top">🚚 توصيل لجميع محافظات مصر | الدفع فودافون كاش وانستاباي</div>
+<header><div class="logo">🏠 ZAIN<span>BOOK STORE</span></div>
+<input class="search" id="search" placeholder="ابحث عن كتاب أو مؤلف...">
+<button class="cart" onclick="checkout()">🛒 <span id="count">0</span></button></header>
+<nav id="nav"></nav>
+<div class="banner"><h2>خصومات وعروض على الكتب</h2><p>آلاف الكتب والروايات في مكان واحد</p></div>
+<div class="prices" id="prices"></div>
 <div id="msg">جاري تحميل الكتب...</div>
-<main class="grid" id="grid"></main>
-<button class="cartBtn" onclick="checkout()">🛒 السلة (<span id="count">0</span>)</button>
+<section><h2 id="title">الأكثر مبيعاً</h2><div class="grid" id="grid"></div>
+<button class="more" onclick="limit+=50;render()">عرض المزيد</button></section>
+<section><h2>وصل حديثاً</h2><div class="grid" id="new"></div></section>
 <div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
-<footer>الدفع: فودافون كاش / انستاباي<br>01069377655</footer>
+<footer><b>ZAIN BOOK STORE</b><br>اطلب كتابك ويوصلك لحد باب البيت<br>
+الدفع: فودافون كاش / انستاباي 01069377655</footer>
 <script>
-let books=[],cart=[];
-let files=[1,2,3,4,5,6,7].map(i=>'bookhome_'+i+'.xlsx');
-Promise.all(files.map(f=>fetch(f).then(r=>r.arrayBuffer()).catch(()=>null)))
-.then(bufs=>{
+let books=[],cart=[],limit=50,maxPrice=99999,cat='الكل';
+let cats=['الكل','روايات','تطوير الذات','علم النفس','دين إسلامي','أطفال','تاريخ','أدب عالمي','رعب'];
+let nav=document.getElementById('nav');
+cats.forEach(c=>{let b=document.createElement('button');b.textContent=c;if(c==cat)b.className='active';
+b.onclick=()=>{cat=c;limit=50;document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()};nav.appendChild(b)});
+let pr=document.getElementById('prices');
+[[99999,'كل الأسعار'],[50,'أقل من 50'],[80,'أقل من 80'],[100,'أقل من 100'],[150,'أقل من 150'],[200,'أقل من 200']].forEach(([v,t])=>{
+let b=document.createElement('button');b.textContent=t;if(v==99999)b.className='active';
+b.onclick=()=>{maxPrice=v;limit=50;document.querySelectorAll('.prices button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()};pr.appendChild(b)});
+Promise.all([1,2,3,4,5,6,7].map(i=>fetch('bookhome_'+i+'.xlsx').then(r=>r.arrayBuffer()).catch(()=>null)))
+.then(bufs=>{let seen=new Set();
+bufs.forEach(buf=>{if(!buf)return;let wb=XLSX.read(buf);
+XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1}).slice(1).forEach(r=>{
+if(r[1]&&!seen.has(r[1])){seen.add(r[1]);books.push({n:r[1],d:r[3]||'',p:+r[6]||0,i:r[16]||''})}})});
+document.getElementById('msg').textContent='عندنا '+books.length+' كتاب';
+render();
+document.getElementById('new').innerHTML=books.slice(-10).map((b,i)=>card(b,books.length-10+i)).join('');
+});
+function card(b,i){return `<div class="card" onclick="openBook(${i})"><img loading="lazy" src="${b.i}">
+<h3>${b.n}</h3><p class="price">${b.p} جنيه</p>
+<button class="add" onclick="event.stopPropagation();add(${i})">أضف للسلة</button></div>`}
+function render(){let q=document.getElementById('search').value.trim();
+document.getElementById('title').textContent=q?'نتائج البحث':cat=='الكل'?'الأكثر مبيعاً':cat;
+let list=books.map((b,i)=>({...b,i})).filter(b=>b.p<=maxPrice&&
+(q?b.n.includes(q):cat=='الكل'||b.n.includes(cat)||b.d.includes(cat))).slice(0,limit);
+document.getElementById('grid').innerHTML=list.length?list.map(b=>card(b,b.i)).join(''):'<p>مفيش كتب هنا، جرب قسم تاني</p>'}
+function openBook(i){let b=books[i];
+document.getElementById('modal').innerHTML=`<button class="close" onclick="closeModal()">×</button>
+<img src="${b.i}"><h2>${b.n}</h2><p>${b.d}</p><p class="price">${b.p} جنيه</p>
+<button class="add" onclick="add(${i})">أضف للسلة</button>`;
+document.getElementById('overlay').style.display='block'}
+function closeModal(){document.getElementById('overlay').style.display='none'}
+document.getElementById('overlay').onclick=e=>{if(e.target.id=='overlay')closeModal()};
+function add(i){cart.push(books[i]);document.getElementById('count').textContent=cart.length;alert('اتضاف للسلة')}
+function checkout(){if(!cart.length)return alert('السلة فاضية');
+let total=cart.reduce((s,b)=>s+b.p,0);
+let t='طلب جديد من Zain Book Store%0A'+cart.map(b=>'- '+b.n+' : '+b.p+' جنيه').join('%0A')+'%0Aالإجمالي: '+total+' جنيه';
+window.open('https://wa.me/201069377655?text='+t)}
+document.getElementById('search').oninput=()=>{limit=50;render()};
+</script></body></html>
 let seen=new Set();
 bufs.forEach(buf=>{if(!buf)return;
 let wb=XLSX.read(buf),ws=wb.Sheets[wb.SheetNames[0]];
