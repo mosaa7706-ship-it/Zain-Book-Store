@@ -1,22 +1,37 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script></head>
 <body style="font-family:Tahoma;text-align:center;padding:40px">
-<h2>تجهيز منتجات بوك كورنر</h2><p id="m">دوس الزرار واستنى</p>
-<button onclick="go()" style="background:#ae3d27;color:#fff;border:0;padding:16px 30px;border-radius:25px;font-size:18px">نزل ملف المنتجات</button>
+<h2>ملفات سيلر - بوك كورنر</h2><p id="m">دوس الزرار واستنى</p>
+<button onclick="go()" style="background:#ae3d27;color:#fff;border:0;padding:16px 30px;border-radius:25px;font-size:18px">نزل الـ4 ملفات</button>
 <script>
+const head=['Name en','اسم المنتج بالعربي','Description','وصف المنتج بالعربي','ID',
+'Category Write the same category names as in the dashboard or add new custom category name.',
+'Price If you leave it empty, default value will be 0',
+'Original price Add it in case you want to show a bigger price that got reduced',
+'Quantity If you leave it empty, default value will be 1',
+'Active If you leave it empty, default value will be True',
+'Option 1','Option 1 value','Option 2','Option 2 value','Option 3','Option 3 value','Image URL'];
 async function go(){
-let rows=[['Handle','Title','Body (HTML)','Vendor','Type','Tags','Published','Option1 Name','Option1 Value','Variant SKU','Variant Inventory Tracker','Variant Inventory Qty','Variant Inventory Policy','Variant Fulfillment Service','Variant Price','Variant Compare At Price','Variant Requires Shipping','Variant Taxable','Image Src','Image Position','Status']];
-let esc=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+let rows=[];
 for(let page=1;page<=20;page++){
 let j=await(await fetch('https://bookcorner-eg.myshopify.com/products.json?limit=250&page='+page)).json();
 if(!j.products.length)break;
-j.products.forEach(p=>rows.push([p.handle,p.title,p.body_html||'',p.vendor||'ZAIN BOOK STORE',p.product_type||'',(p.tags||[]).join(', '),'TRUE','Title','Default Title','','shopify',100,'deny','manual',(p.variants[0]||{}).price||0,(p.variants[0]||{}).compare_at_price||'','TRUE','TRUE',(p.images[0]||{}).src||'',1,'active']));
-document.getElementById('m').textContent='جهزنا '+(rows.length-1)+' منتج...';
+j.products.forEach(p=>rows.push(['',p.title,'',
+(p.body_html||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim(),'',
+p.product_type||(p.tags||[]).join(', ')||'روايات وكتب',
++(p.variants[0]||{}).price||0,(p.variants[0]||{}).compare_at_price||'',
+100,true,'','','','','','',(p.images[0]||{}).src||'']));
+document.getElementById('m').textContent='جهزنا '+rows.length+' منتج...';
 }
-let csv=rows.map(r=>r.map(esc).join(',')).join('\n');
-let a=document.createElement('a');
-a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));
-a.download='products.csv';a.click();
-document.getElementById('m').textContent='خلصنا، نزل ملف فيه '+(rows.length-1)+' منتج';
+for(let i=0;i<rows.length;i+=500){
+let part=[head,...rows.slice(i,i+500)];
+let ws=XLSX.utils.aoa_to_sheet(part);
+let wb=XLSX.utils.book_new();
+XLSX.utils.book_append_sheet(wb,ws,'Products');
+XLSX.writeFile(wb,'bookcorner_sllr_'+(i/500+1)+'.xlsx');
+await new Promise(r=>setTimeout(r,800));
+}
+document.getElementById('m').textContent='خلصنا، نزل 4 ملفات من '+rows.length+' منتج';
 }
 </script></body></html>
