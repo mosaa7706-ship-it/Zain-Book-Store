@@ -92,35 +92,3 @@ let t='طلب جديد من Zain Book Store%0A'+cart.map(b=>'- '+b.n+' : '+b.p+'
 window.open('https://wa.me/201069377655?text='+t)}
 document.getElementById('search').oninput=()=>{limit=50;render()};
 </script></body></html>
-let seen=new Set();
-bufs.forEach(buf=>{if(!buf)return;
-let wb=XLSX.read(buf),ws=wb.Sheets[wb.SheetNames[0]];
-XLSX.utils.sheet_to_json(ws,{header:1}).slice(1).forEach(r=>{
-if(r[1]&&!seen.has(r[1])){seen.add(r[1]);
-books.push({n:r[1],d:r[3]||'',p:+r[6]||0,i:r[16]||''})}});
-});
-document.getElementById('msg').textContent='عندنا '+books.length+' كتاب';
-render();
-});
-function render(){
-let q=document.getElementById('search').value.trim();
-let list=books.map((b,i)=>({...b,i})).filter(b=>b.n.includes(q)).slice(0,100);
-document.getElementById('grid').innerHTML=list.map(b=>
-`<div class="card" onclick="openBook(${b.i})"><img loading="lazy" src="${b.i}">
-<h3>${b.n}</h3><p class="price">${b.p} جنيه</p>
-<button class="add" onclick="event.stopPropagation();add(${b.i})">أضف للسلة</button></div>`).join('');
-}
-function openBook(i){let b=books[i];
-document.getElementById('modal').innerHTML=`<button class="close" onclick="closeModal()">×</button>
-<img src="${b.i}"><h2>${b.n}</h2><p>${b.d}</p><p class="price">${b.p} جنيه</p>
-<button class="add" onclick="add(${i})">أضف للسلة</button>`;
-document.getElementById('overlay').style.display='block'}
-function closeModal(){document.getElementById('overlay').style.display='none'}
-document.getElementById('overlay').onclick=e=>{if(e.target.id=='overlay')closeModal()};
-function add(i){cart.push(books[i]);document.getElementById('count').textContent=cart.length;alert('اتضاف للسلة')}
-function checkout(){if(!cart.length)return alert('السلة فاضية');
-let total=cart.reduce((s,b)=>s+b.p,0);
-let t='طلب جديد من Zain Book Store%0A'+cart.map(b=>'- '+b.n+' : '+b.p+' جنيه').join('%0A')+'%0Aالإجمالي: '+total+' جنيه';
-window.open('https://wa.me/201069377655?text='+t)}
-document.getElementById('search').oninput=render;
-</script></body></html>
