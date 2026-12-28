@@ -21,13 +21,14 @@ j.products.forEach(p=>{
 let img=(p.images[0]||{}).src||'';
 if(img.startsWith('//'))img='https:'+img;
 if(!img)noImg++;
+let price=+(p.variants[0]||{}).price||0;
+let orig=+(p.variants[0]||{}).compare_at_price||0;
+if(orig>price)price=orig;
 rows.push(['',p.title,'',
 (p.body_html||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim(),
 rows.length+1,
 (p.product_type||'روايات وكتب').split(',')[0],
-+(p.variants[0]||{}).price||0,
-+(p.variants[0]||{}).compare_at_price||'',
-100,true,'','','','','','',img])});
+price,price,100,true,'','','','','','',img])});
 document.getElementById('m').textContent='جهزنا '+rows.length+' منتج...';
 }
 let files=0;
