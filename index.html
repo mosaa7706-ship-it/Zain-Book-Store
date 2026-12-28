@@ -3,50 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZAIN BOOK STORE</title>
+<title>مكتبة زين</title>
 <style>
-body{margin:0;font-family:Tahoma,sans-serif;background:#f7f1e3;color:#123524}
-header{background:#0b3d2a;color:#fff;padding:16px;text-align:center}
-header h1{margin:0;color:#d4af37;letter-spacing:2px}
-.hero{padding:40px 20px;text-align:center}
-.hero h2{font-size:32px;margin:0 0 10px}
-.hero p{color:#555}
-.search{width:90%;max-width:500px;padding:14px;border:2px solid #0b3d2a;border-radius:30px;font-size:16px}
-.btn{display:inline-block;margin-top:18px;background:#0b3d2a;color:#fff;padding:12px 28px;border-radius:30px;text-decoration:none}
+body{font-family:Arial,sans-serif;background:#f6f1e7;margin:0;color:#222}
+header{background:#14532d;color:#fff;text-align:center;padding:28px 16px}
+header h1{margin:0;font-size:34px}
+header p{margin:6px 0 16px}
+input{width:90%;max-width:420px;padding:13px;border:0;border-radius:25px;font-size:16px;text-align:center}
+section{padding:20px;text-align:center}
+.cats span{background:#fff;padding:8px 14px;border-radius:20px;margin:4px;display:inline-block}
+.books{display:flex;gap:12px;overflow-x:auto;padding:10px}
+.card{background:#fff;border-radius:16px;padding:16px;min-width:150px;box-shadow:0 2px 8px #0002}
+.cover{font-size:55px}
+.card h3{margin:8px 0 4px}
+.card p{margin:0 0 8px;color:#666}
+.price{color:#14532d;font-size:18px}
+footer{text-align:center;padding:20px;color:#666}
 </style>
 </head>
+<body>
+<header>
+<h1>📚 مكتبة زين</h1>
+<p>كتبك المفضلة توصلك لحد باب البيت</p>
+<input id="search" placeholder="ابحث عن كتاب...">
+</header>
+
+<section>
+<h2>التصنيفات</h2>
+<div class="cats">
+<span>📚 روايات</span><span>🧠 تنمية ذاتية</span><span>👶 أطفال</span><span>🕌 ديني</span>
+</div>
+
+<h2>أحدث الكتب</h2>
+<div class="books">
+<div class="card"><div class="cover">📕</div><h3>أرض زيكولا</h3><p>عمرو عبد الحميد</p><b class="price">120 ج</b></div>
+<div class="card"><div class="cover">📗</div><h3>فن اللامبالاة</h3><p>مارك مانسون</p><b class="price">150 ج</b></div>
+<div class="card"><div class="cover">📘</div><h3>العادات الذرية</h3><p>جيمس كلير</p><b class="price">180 ج</b></div>
+<div class="card"><div class="cover">📙</div><h3>قواعد العشق الأربعون</h3><p>إليف شافاق</p><b class="price">160 ج</b></div>
+</div>
+</section>
+
+<footer>مكتبة زين © 2026</footer>
+
 <script>
-const input = document.querySelector('input');
+const input = document.getElementById('search');
 input.addEventListener('input', () => {
   const q = input.value.trim();
-  document.querySelectorAll('h3').forEach(h => {
-    h.parentElement.style.display = h.textContent.includes(q) ? '' : 'none';
+  document.querySelectorAll('.card').forEach(card => {
+    card.style.display = card.textContent.includes(q) ? '' : 'none';
   });
 });
-  </script>
-<body>
-<header><h1>ZAIN BOOK STORE</h1><p>مكتبتك العربية أونلاين</p></header>
-<section class="hero">
-<h2>اكتشف كتابك القادم</h2>
-<p>آلاف الكتب العربية بأسعار مميزة وتوصيل سريع</p>
-<input class="search" placeholder="ابحث عن كتاب أو مؤلف...">
-<br><a class="btn" href="#">تصفح الكتب</a>
-</section>
+</script>
 </body>
 </html>
-<section style="padding:20px;text-align:center">
-<h2>التصنيفات</h2>
-<p>📚 روايات &nbsp;|&nbsp; 🧠 تنمية ذاتية &nbsp;|&nbsp; 👶 أطفال &nbsp;|&nbsp; 🕌 ديني</p>
-<h2>أحدث الكتب</h2>
-<div style="display:flex;gap:12px;overflow-x:auto;padding:10px">
-<div style="background:#fff;border-radius:14px;padding:14px;min-width:140px">
-<div style="font-size:50px">📕</div><h3>أرض زيكولا</h3><p>عمرو عبد الحميد</p><b>120 ج</b>
-</div>
-<div style="background:#fff;border-radius:14px;padding:14px;min-width:140px">
-<div style="font-size:50px">📗</div><h3>فن اللامبالاة</h3><p>مارك مانسون</p><b>150 ج</b>
-</div>
-<div style="background:#fff;border-radius:14px;padding:14px;min-width:140px">
-<div style="font-size:50px">📘</div><h3>العادات الذرية</h3><p>جيمس كلير</p><b>180 ج</b>
-</div>
-</div>
-</section>
